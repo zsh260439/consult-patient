@@ -104,7 +104,7 @@ const router = createRouter({
         {
           path: '/order/:id',
           component: () => import('@/views/Order/OrderDetail.vue'),
-          meta: { title: '药品订单详情' },
+          meta: { title: '药品订单详情', hiddenTabBar: true },
         },
         {
           path: '/order/logistics/:id',
@@ -114,6 +114,7 @@ const router = createRouter({
         {
           path: '/login/callback',
           component: () => import('@/views/Login/LoginCallback.vue'),
+          meta: { title: '三方登录', hiddenTabBar: true },
         },
       ],
     },

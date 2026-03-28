@@ -50,3 +50,9 @@ export const getPatientDetailAPI = (id: string) => {
 export const getUnreadMessageCountAPI = () => {
   return request<number>('/patient/message/unRead/all', 'GET')
 }
+//三方登录
+export const loginByQQAPI = (openId: string) =>
+  request<User>('login/thirdparty', 'POST', {
+    openId,
+    source: 'qq',
+  })
