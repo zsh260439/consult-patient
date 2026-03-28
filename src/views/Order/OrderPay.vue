@@ -67,7 +67,7 @@ const loadPageData = async () => {
 
   orderId.value = localOrder.value?.id || ''
   if (addressRes.data.length) {
-    address.value = pickAddress(addressRes.data, localOrder.value)
+    address.value = pickAddress(addressRes.data, localOrder.value) as AddressItem
   }
 }
 
@@ -134,22 +134,11 @@ onMounted(() => {
       <van-checkbox v-model="agree">我已同意<a href="javascript:;">支付协议</a></van-checkbox>
     </div>
 
-    <van-submit-bar
-      button-text="立即支付"
-      button-type="primary"
-      text-align="left"
-      :price="orderPre.actualPayment * 100"
-      :loading="loading"
-      @click="onSubmit"
-    />
+    <van-submit-bar button-text="立即支付" button-type="primary" text-align="left" :price="orderPre.actualPayment * 100"
+      :loading="loading" @click="onSubmit" />
 
-    <cp-pay-sheet
-      v-model:show="show"
-      biz-type="medicine"
-      pay-call-back="/order/pay/result"
-      :order-id="orderId"
-      :actual-payment="orderPre.actualPayment"
-    />
+    <cp-pay-sheet v-model:show="show" biz-type="medicine" pay-call-back="/order/pay/result" :order-id="orderId"
+      :actual-payment="orderPre.actualPayment" />
   </div>
 
   <div v-else class="order-pay-page">

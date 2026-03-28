@@ -10,9 +10,9 @@ import OrderMedical from './components/OrderMedical.vue'
 const route = useRoute()
 const router = useRouter()
 
-// 订单详情路由参数固定走 params.id，修正原来 query/params 混用的问题。
 const orderId = route.params.id as string
-const { order, loading: loadOrder } = useOrderDetail(orderId)
+const { order, loading } = useOrderDetail(orderId)
+const canOpenLogistics = computed(() => order.value?.status === OrderType.MedicineSend)
 
 const title = computed(() => `药品订单详情-${order.value?.statusValue || ''}`)
 
@@ -28,6 +28,11 @@ const continuePay = () => {
   })
 }
 
+const goToLogistics = () => {
+  if (!order.value?.id || !canOpenLogistics.value) return
+  router.push(`/order/logistics/${order.value.id}`)
+}
+
 // 发货按钮：从待发货状态变为待收货状态。
 const shipOrder = async () => {
   if (!order.value?.id) return
@@ -40,7 +45,7 @@ const shipOrder = async () => {
 
     await shipMedicalOrder(order.value.id)
     showSuccessToast('发货成功')
-    await loadOrder()
+    loading.value = true
   } catch {
     return
   }
@@ -58,7 +63,7 @@ const confirmReceive = async () => {
 
     await completeMedicalOrder(order.value.id)
     showSuccessToast('确认收货成功')
-    await loadOrder()
+    loading.value = true
   } catch {
     return
   }
@@ -74,17 +79,18 @@ const confirmReceive = async () => {
         order?.status === OrderType.MedicineCancel ||
         order?.status === OrderType.MedicinePay ||
         order?.status === OrderType.MedicineSend
-      " class="address">
+      " class="address" :class="{ clickable: canOpenLogistics }" @click="goToLogistics">
         <p class="area">
           <van-icon name="location" />
           <span>{{ [order?.addressInfo?.province, order?.addressInfo?.city, order?.addressInfo?.county].join('')
-          }}</span>
+            }}</span>
         </p>
         <p class="detail">{{ order?.addressInfo?.addressDetail }}</p>
         <p>
           {{ order?.addressInfo?.receiver }}
           {{ order?.addressInfo?.mobile?.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2') }}
         </p>
+        <van-icon v-if="canOpenLogistics" name="arrow" class="arrow" />
       </div>
 
       <div v-else class="card" @click="$router.push(`/order/logistics/${order?.id}`)">
@@ -158,6 +164,11 @@ const confirmReceive = async () => {
   box-shadow: 0 0 22px 0 rgb(229 229 229 / 50%);
   border-radius: 8px;
 
+  &.clickable {
+    cursor: pointer;
+    padding-right: 36px;
+  }
+
   .area {
     color: var(--cp-tag);
     margin-bottom: 5px;
@@ -171,6 +182,14 @@ const confirmReceive = async () => {
   .detail {
     font-size: 17px;
     margin-bottom: 5px;
+  }
+
+  .arrow {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--cp-tip);
   }
 }
 
@@ -253,4 +272,4 @@ const confirmReceive = async () => {
     }
   }
 }
-</
+</style>

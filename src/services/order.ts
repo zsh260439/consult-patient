@@ -12,6 +12,7 @@ import { localRequest, request } from '@/utils/request'
 export const getMedicalOrderPre = (params: { prescriptionId: string }) =>
   request<OrderPre>('/patient/medicine/order/pre', 'GET', params)
 
+//！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！//
 // 收货地址改走本地接口，彻底绕开坏掉的地址后端。
 export const getAddressList = () => localRequest<AddressItem[]>('/patient/order/address')
 

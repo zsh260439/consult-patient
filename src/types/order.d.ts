@@ -19,7 +19,7 @@ export type OrderPre = {
   /** 药品清单 */
   medicines: Medical[]
 }
-
+//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!//
 // 本地药品订单创建参数：把上游商品快照和本地地址一起沉淀成完整订单。
 export type CreateMedicalOrderParams = {
   prescriptionId: string
@@ -34,7 +34,7 @@ export type MedicalOrderPayParams = {
   paymentMethod: 0 | 1
   payCallback: string
 }
-
+//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!//
 export type AddressItem = {
   /** 地址 ID */
   id: string

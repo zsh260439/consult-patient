@@ -61,16 +61,6 @@ export const deleteOrderAPI = (id: string) => request(`patient/order/${id}`, 'DE
 //取消订单
 export const cancelOrderAPI = (id: string) => request(`patient/order/cancel/${id}`, 'PUT')
 
-// 问诊取消继续走线上通用订单接口，保持现有问诊列表和详情页行为不变。
-export const cancelConsultOrderAPI = (orderId: string) => {
-  return request<string>(`/patient/order/cancel/${orderId}`, 'PUT')
-}
-
-// 问诊删除同样沿用线上订单删除接口，避免影响本次药品订单本地化改造。
-export const deleteConsultOrderAPI = (orderId: string) => {
-  return request<string>(`/patient/order/${orderId}`, 'DELETE')
-}
-
 // 问诊订单列表查询继续走线上接口。
 export const getConsultOrderList = (params: ConsultOrderListParams) => {
   return request<ConsultOrderPage>('/patient/consult/order/list', 'GET', params)

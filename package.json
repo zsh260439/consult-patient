@@ -8,7 +8,8 @@
     "server": "node server/index.js",
     "build": "vue-tsc && vite build",
     "preview": "vite preview",
-    "lint": "eslint . --ext .vue,.js,.ts,.vue"
+    "lint": "eslint . --ext .vue,.js,.ts,.vue",
+    "start": "npm run server"
   },
   "dependencies": {
     "@vueuse/core": "^14.2.1",

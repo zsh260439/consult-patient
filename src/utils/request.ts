@@ -7,7 +7,8 @@ import { showToast } from 'vant'
 export const baseURL = 'https://consult-api.itheima.net/'
 
 // 本地接口负责地址、药品订单、支付结果和物流链路。
-export const localBaseURL = import.meta.env.VITE_LOCAL_API_BASE_URL || 'http://127.0.0.1:3001/local-api'
+export const localBaseURL =
+  import.meta.env.VITE_LOCAL_API_BASE_URL || 'http://127.0.0.1:3001/local-api'
 
 type Data<T> = {
   code: number
@@ -58,7 +59,6 @@ const createHttpInstance = (instanceBaseURL: string, attachToken = true) => {
       return Promise.reject(error)
     },
   )
-
   return httpInstance
 }
 
