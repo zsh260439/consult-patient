@@ -105,9 +105,10 @@ onMounted(() => {
         <!-- 底部 -->
         <div class="login-other">
             <van-divider>第三方登录</van-divider>
-            <div class="icon">
+            <a class="icon"
+                href="https://graph.qq.com/oauth2.0/show?which=Login&display=pc&client_id=101941968&response_type=token&scope=all&redirect_uri=http%3A%2F%2Ferabbit.itheima.net%2F%23%2Flogin%2Fcallback">
                 <img src="@/assets/qq.svg" alt="" />
-            </div>
+            </a>
         </div>
     </div>
 </template>

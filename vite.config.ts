@@ -9,6 +9,12 @@ import { VantResolver } from 'unplugin-vue-components/resolvers'
 
 // https://vite.dev/config/
 export default defineConfig({
+  server: {
+    // 端口必须是 80（和回调地址匹配）
+    port: 80,
+    // 允许外部/域名访问
+    host: true,
+  },
   plugins: [
     vue(),
     vueDevTools(),

@@ -34,7 +34,7 @@ export type MedicalOrderPayParams = {
   paymentMethod: 0 | 1
   payCallback: string
 }
-//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!//
+
 export type AddressItem = {
   /** 地址 ID */
   id: string

@@ -111,25 +111,28 @@ const router = createRouter({
           component: () => import('@/views/Order/OrderLogistics.vue'),
           meta: { title: '物流详情', hiddenTabBar: true },
         },
+        {
+          path: '/login/callback',
+          component: () => import('@/views/Login/LoginCallback.vue'),
+        },
       ],
     },
   ],
 })
-// 路由前置守卫
-router.beforeEach((to, from, next) => {
+// 全局的前置导航守卫
+router.beforeEach((to) => {
   NProgress.start()
-  const userStore = useUserStore()
-  const whiteList = ['/login', '/login/callback']
-  if (userStore.user?.token) {
-    if (to.path === '/login') return next('/')
-    next()
-  } else {
-    if (whiteList.includes(to.path)) return next()
-    next(`/login?returnUrl=${to.fullPath}`)
-  }
+  // 获取 token 的
+  const store = useUserStore()
+  // 白名单
+  const wihteList = ['/login', '/login/callback']
+  // 如果你没有token并且不在白名单里面，重定向到登录
+  if (!store.user?.token && !wihteList.includes(to.path)) return '/login'
 })
-// 路由后置守卫
-router.afterEach(() => {
+
+// 全局的后置导航
+router.afterEach((to) => {
+  document.title = `${to.meta.title || ''}-${import.meta.env.VITE_APP_TITLE}`
   NProgress.done()
 })
 
