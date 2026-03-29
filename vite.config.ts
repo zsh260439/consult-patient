@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig } from 'vite'
@@ -15,6 +16,9 @@ export default defineConfig({
     port: 80,
     host: true,
     allowedHosts: ['consult-patients.itheima.net'],
+  },
+  test: {
+    environment: 'happy-dom',
   },
   plugins: [
     createHtmlPlugin(),
