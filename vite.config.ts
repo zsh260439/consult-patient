@@ -2,6 +2,7 @@ import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import { viteMockServe } from 'vite-plugin-mock'
 
 // 配置组件自动注册的插件
 // 配置 vant UI 组件库的解析器
@@ -22,6 +23,10 @@ export default defineConfig({
     Components({
       dts: false,
       resolvers: [VantResolver({ importStyle: false })],
+    }),
+    viteMockServe({
+      mockPath: './src/mock',
+      enable: true,
     }),
   ],
   //  base: '/hm',
