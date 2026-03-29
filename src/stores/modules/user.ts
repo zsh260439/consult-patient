@@ -15,10 +15,17 @@ export const useUserStore = defineStore(
     const delUser = () => {
       user.value = undefined
     }
+    //回跳的地址
+    const returnUrl = ref('')
+    const setRetuenUrl = (url: string) => {
+      returnUrl.value = url
+    }
     return {
       user,
       setUser,
       delUser,
+      returnUrl,
+      setRetuenUrl,
     }
   },
   {

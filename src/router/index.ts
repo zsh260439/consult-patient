@@ -1,7 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { useUserStore } from '@/stores'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
+import { useUserStore } from '@/stores'
+
 NProgress.configure({
   minimum: 0.1,
   speed: 500,
@@ -9,20 +10,20 @@ NProgress.configure({
   trickleSpeed: 200,
   showSpinner: false,
 })
-// createRouter 创建路由实例，===> new VueRouter()
-// history 是路由模式，hash模式，history模式
-// createWebHistory() 是开启history模块   http://xxx/user
-// createWebHashHistory() 是开启hash模式    http://xxx/#/user
-
-// vite 的配置 import.meta.env.BASE_URL 是路由的基准地址，默认是 ’/‘
-// https://vitejs.dev/guide/build.html#public-base-path
-// 如果将来你部署的域名路径是：http://xxx/my-path/user
-// vite.config.ts  添加配置  base: my-path，路由这就会加上 my-path 前缀了
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    { path: '/login', component: () => import('@/views/Login/index.vue'), meta: { title: '登录' } },
+    {
+      path: '/login',
+      component: () => import('@/views/Login/index.vue'),
+      meta: { title: '登录' },
+    },
+    {
+      path: '/login/callback',
+      component: () => import('@/views/Login/LoginCallback.vue'),
+      meta: { title: '第三方登录', hiddenTabBar: true },
+    },
     {
       path: '/',
       component: () => import('@/views/Layout/index.vue'),
@@ -111,27 +112,18 @@ const router = createRouter({
           component: () => import('@/views/Order/OrderLogistics.vue'),
           meta: { title: '物流详情', hiddenTabBar: true },
         },
-        {
-          path: '/login/callback',
-          component: () => import('@/views/Login/LoginCallback.vue'),
-          meta: { title: '三方登录', hiddenTabBar: true },
-        },
       ],
     },
   ],
 })
-// 全局的前置导航守卫
+
 router.beforeEach((to) => {
   NProgress.start()
-  // 获取 token 的
   const store = useUserStore()
-  // 白名单
-  const wihteList = ['/login', '/login/callback']
-  // 如果你没有token并且不在白名单里面，重定向到登录
-  if (!store.user?.token && !wihteList.includes(to.path)) return '/login'
+  const whiteList = ['/login', '/login/callback']
+  if (!store.user?.token && !whiteList.includes(to.path)) return '/login'
 })
 
-// 全局的后置导航
 router.afterEach((to) => {
   document.title = `${to.meta.title || ''}-${import.meta.env.VITE_APP_TITLE}`
   NProgress.done()

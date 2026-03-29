@@ -28,7 +28,7 @@ const loadPayUrl = async () => {
   const payRequest = {
     orderId: props.orderId,
     paymentMethod: paymentMethod.value as 0 | 1,
-    payCallback: `${window.location.origin}${props.payCallBack}`,
+    payCallback: `${import.meta.env.VITE_APP_CALLBACK}${props.payCallBack}`,
   }
 
   if (props.bizType === 'medicine') {
@@ -53,14 +53,8 @@ const pay = async () => {
 </script>
 
 <template>
-  <van-action-sheet
-    :show="show"
-    title="选择支付方式"
-    :close-on-popstate="false"
-    :closeable="false"
-    :before-close="onClose"
-    @update:show="emit('update:show', $event)"
-  >
+  <van-action-sheet :show="show" title="选择支付方式" :close-on-popstate="false" :closeable="false" :before-close="onClose"
+    @update:show="emit('update:show', $event)">
     <div class="pay-type">
       <p class="amount">￥{{ props.actualPayment.toFixed(2) }}</p>
       <van-cell-group>

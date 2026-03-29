@@ -1,60 +1,36 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { mobileRules, passwordRules, codeRules } from '@/utils/rulers'
-import { type FormInstance, showToast } from 'vant'
-import { loginByPasswordAPI, sendMobileCodeAPI } from '@/services/user'
+import { showToast } from 'vant'
+import { loginByPasswordAPI } from '@/services/user'
 import { useUserStore } from '@/stores'
 import { useRouter, useRoute } from 'vue-router'
-import { onMounted } from 'vue'
 import { loginByMobileAPI } from '@/services/user'
+import { useMobileCode } from '@/composables'
 const mobile = ref('')
 const password = ref('')
 const checked = ref(false)
 const router = useRouter()
 const route = useRoute()
+const userStore = useUserStore()
 const isPass = ref(true)
-const code = ref('')
-const time = ref(0)
-const form = ref<FormInstance>()
 const eyeIconClose = ref(true)
-const onSend = async () => {
-    if (checked.value === false) return showToast('请先同意用户协议及隐私条款')
-    if (time.value > 0) return
-    await form.value?.validate('mobile')
-    await sendMobileCodeAPI(mobile.value, 'login').then(() => {
-        showToast('短信验证码发送成功')
-        if (time.value) clearInterval(time.value)
-        time.value = 60
-        //每隔一秒time--
-        setInterval(() => {
-            time.value--
-            if (time.value <= 0) {
-                clearInterval(time.value)
-            }
-        }, 1000)
-    }).catch(() => {
-        showToast('短信验证码发送失败')
-    })
-}
+const code = ref('')
+//发送短信验证码
+const { onSend, time } = useMobileCode(mobile, 'login')
 //校验发送的验证码或密码
 const onSubmit = async () => {
     if (checked.value === false) {
         return showToast('请先同意用户协议及隐私条款')
     } else {
         const res = isPass.value ? await loginByPasswordAPI(mobile.value, password.value) : await loginByMobileAPI(mobile.value, code.value)
-        const userStore = useUserStore()
         userStore.setUser(res.data)
         showToast('登录成功')
         router.replace(route.query.returnUrl as string || '/user')
     }
 }
-onMounted(() => {
-    //清除定时器
-    clearInterval(time.value)
-    // 登录页返回时，清空手机号和密码
-    mobile.value = ''
-    password.value = ''
-})
+//http%3A%2F%2Fconsult-patients.itheima.net%2Flogin%2Fcallback
+const url = 'https://graph.qq.com/oauth2.0/authorize?client_id=102015968&response_type=token&scope=all&redirect_uri=' + encodeURIComponent(import.meta.env.VITE_APP_CALLBACK + '/login/callback')
 </script>
 
 <template>
@@ -105,8 +81,7 @@ onMounted(() => {
         <!-- 底部 -->
         <div class="login-other">
             <van-divider>第三方登录</van-divider>
-            <a class="icon"
-                href="https://graph.qq.com/oauth2.0/authorize?client_id=102015968&response_type=token&scope=all&redirect_uri=http%3A%2F%2Fconsult-patients.itheima.net%2Flogin%2Fcallback">
+            <a class="icon" @click="userStore.setRetuenUrl(route.query.returnUrl as string || '/user')" :href=url>
                 <img src="@/assets/qq.svg" alt="" />
             </a>
 

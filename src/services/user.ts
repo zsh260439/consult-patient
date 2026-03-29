@@ -56,3 +56,7 @@ export const loginByQQAPI = (openId: string) =>
     openId,
     source: 'qq',
   })
+//绑定手机号
+export const bindMobileAPI = (data: { mobile: string; code: string; openId: string }) => {
+  return request<User>('/login/binding', 'POST', data)
+}

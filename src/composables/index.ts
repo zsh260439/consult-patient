@@ -82,7 +82,7 @@ export const useDeleteOrder = (cb: () => void) => {
   }
   return { loading, deleteConsultOrder }
 }
-
+// 提供订单详情
 export const useOrderDetail = (id: string) => {
   const order = ref<OrderDetail>()
   const loading = ref(false)
@@ -99,7 +99,7 @@ export const useOrderDetail = (id: string) => {
 }
 
 // 发送短信验证码
-export const useMobileCode = (mobile: Ref<string>, type: CodeType = 'login') => {
+export const useMobileCode = (mobile: Ref<string>, type: CodeType) => {
   const time = ref(0)
   const form = ref<FormInstance>()
   let timer: number
