@@ -1,0 +1,42 @@
+/// <reference types="vitest/config" />
+import { fileURLToPath, URL } from 'node:url'
+
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import { viteMockServe } from 'vite-plugin-mock'
+
+// 配置组件自动注册的插件
+// 配置 vant UI 组件库的解析器
+import Components from 'unplugin-vue-components/vite'
+import { VantResolver } from 'unplugin-vue-components/resolvers'
+import { createHtmlPlugin } from 'vite-plugin-html'
+// https://vitejs.dev/config/
+export default defineConfig({
+  server: {
+    port: 80,
+    host: true,
+    allowedHosts: ['consult-patients.itheima.net'],
+  },
+  test: {
+    environment: 'happy-dom',
+  },
+  plugins: [
+    createHtmlPlugin(),
+    vue(),
+    // 样式重复引入，类型声明文件重复了
+    Components({
+      dts: false,
+      resolvers: [VantResolver({ importStyle: false })],
+    }),
+    viteMockServe({
+      mockPath: './src/mock',
+      enable: true,
+    }),
+  ],
+  //  base: '/hm',
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+})
